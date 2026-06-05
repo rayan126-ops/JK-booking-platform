@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JK Booking Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="brand-logo" src="assets/jk-logo.png" alt="JK logo" />
+          <div>
+            <p class="eyebrow" data-i18n="brandEyebrow">Studio Ops</p>
+            <h1 data-i18n="brandTitle">Booking Manager</h1>
+          </div>
+        </div>
+
+        <div class="control-stack">
+          <div class="segmented-control" role="group" aria-label="Branch">
+            <button class="segment active" type="button" data-branch="riyadh">Riyadh</button>
+            <button class="segment" type="button" data-branch="alqassim">Alqassim</button>
+          </div>
+          <button class="language-toggle" id="languageToggle" type="button">العربية</button>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main views">
+          <button class="nav-tab active" type="button" data-view="dashboard">
+            <span aria-hidden="true">[]</span>
+            <span data-i18n="navDashboard">Dashboard</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="new-booking">
+            <span aria-hidden="true">+</span>
+            <span data-i18n="navNewBooking">New booking</span>
+          </button>
+          <button class="nav-tab" type="button" data-view="bookings">
+            <span aria-hidden="true">=</span>
+            <span data-i18n="navBookings">Bookings</span>
+          </button>
+        </nav>
+
+        <div class="side-panel">
+          <p class="eyebrow" data-i18n="today">Today</p>
+          <strong id="todayCount">0 bookings</strong>
+          <span id="nextBookingText">No upcoming bookings yet.</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow" id="branchEyebrow">Riyadh branch</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="secondary-button" id="seedDataButton" type="button" data-i18n="loadSample">Load sample data</button>
+            <button class="primary-button" id="quickAddButton" type="button" data-i18n="newBooking">New booking</button>
+          </div>
+        </section>
+
+        <section class="view active" id="dashboardView" aria-labelledby="viewTitle">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span data-i18n="totalBookings">Total bookings</span>
+              <strong id="totalBookings">0</strong>
+            </article>
+            <article class="stat-card">
+              <span data-i18n="scheduled">Scheduled</span>
+              <strong id="scheduledBookings">0</strong>
+            </article>
+            <article class="stat-card">
+              <span data-i18n="inProgress">In progress</span>
+              <strong id="progressBookings">0</strong>
+            </article>
+            <article class="stat-card">
+              <span data-i18n="estimatedRevenue">Estimated revenue</span>
+              <strong id="estimatedRevenue">SAR 0</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow" data-i18n="schedule">Schedule</p>
+                  <h3 data-i18n="upcomingInstallations">Upcoming installations</h3>
+                </div>
+                <button class="text-button" type="button" data-view-target="bookings" data-i18n="viewAll">View all</button>
+              </div>
+              <div class="timeline" id="upcomingList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow" data-i18n="pipeline">Pipeline</p>
+                  <h3 data-i18n="statusOverview">Status overview</h3>
+                </div>
+              </div>
+              <div class="status-bars" id="statusBars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="newBookingView" aria-labelledby="viewTitle">
+          <form class="booking-form" id="bookingForm">
+            <input type="hidden" id="bookingId" />
+            <div class="form-header">
+              <div>
+                <p class="eyebrow" data-i18n="managerIntake">Manager intake</p>
+                <h3 id="formHeading">Add booking</h3>
+              </div>
+              <button class="secondary-button" id="clearFormButton" type="button" data-i18n="clear">Clear</button>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                <span data-i18n="clientName">Client name</span>
+                <input id="clientName" required data-placeholder-key="clientPlaceholder" placeholder="e.g. Fahad Al Saud" />
+              </label>
+              <label>
+                <span data-i18n="phone">Phone</span>
+                <input id="phone" required inputmode="tel" data-placeholder-key="phonePlaceholder" placeholder="+966 5x xxx xxxx" />
+              </label>
+              <label>
+                <span data-i18n="vehicle">Vehicle</span>
+                <input id="vehicle" required data-placeholder-key="vehiclePlaceholder" placeholder="e.g. 2026 Range Rover" />
+              </label>
+              <label>
+                <span data-i18n="servicePackage">Service package</span>
+                <select id="packageName" required>
+                  <option value="" data-i18n="selectPackage">Select package</option>
+                  <option value="frontBumper">Front bumper</option>
+                  <option value="fullFront">Full front</option>
+                  <option value="trackPack">Track pack</option>
+                  <option value="fullBody">Full body</option>
+                  <option value="customPpf">Custom PPF</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="bookingDate">Booking date</span>
+                <input id="bookingDate" required type="date" />
+              </label>
+              <label>
+                <span data-i18n="time">Time</span>
+                <input id="bookingTime" required type="time" />
+              </label>
+              <label>
+                <span data-i18n="storeManager">Store manager</span>
+                <input id="managerName" required data-placeholder-key="managerPlaceholder" placeholder="Manager name" />
+              </label>
+              <label>
+                <span data-i18n="priceEstimate">Price estimate (SAR)</span>
+                <input id="price" min="0" step="50" type="number" placeholder="0" />
+              </label>
+              <label>
+                <span data-i18n="deposit">Deposit (SAR)</span>
+                <input id="deposit" min="0" step="50" type="number" placeholder="0" />
+              </label>
+              <label>
+                <span data-i18n="status">Status</span>
+                <select id="status">
+                  <option value="scheduled">Scheduled</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="inProgress">In progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label class="full-width">
+                <span data-i18n="notes">Notes</span>
+                <textarea id="notes" rows="4" data-placeholder-key="notesPlaceholder" placeholder="Client requests, film brand, trim details, pickup notes"></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit" data-i18n="saveBooking">Save booking</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="bookingsView" aria-labelledby="viewTitle">
+          <div class="table-tools">
+            <label class="search-field">
+              <span data-i18n="search">Search</span>
+              <input id="searchInput" data-placeholder-key="searchPlaceholder" placeholder="Client, phone, vehicle, manager" />
+            </label>
+            <label>
+              <span data-i18n="status">Status</span>
+              <select id="statusFilter">
+                <option value="all">All</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="inProgress">In progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="bookings-table" id="bookingsTable"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <div class="empty-image" aria-hidden="true"></div>
+        <h3 data-i18n="noBookingsFound">No bookings found</h3>
+        <p data-i18n="emptyHint">Add a booking or adjust the filters.</p>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
